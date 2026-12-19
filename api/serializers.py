@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from .models import Patient, Doctor, PatientDoctorMapping
 
 class UserSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, trim_whitespace=False)
 
     class Meta:
         model = User
@@ -23,6 +23,11 @@ class PatientSerializer(serializers.ModelSerializer):
         fields = '__all__'
         read_only_fields = ('user', 'created_at', 'updated_at')
 
+    def validate_age(self, value):
+        if value < 0 or value > 150:
+            raise serializers.ValidationError('Age must be between 0 and 150.')
+        return value
+
 class DoctorSerializer(serializers.ModelSerializer):
     class Meta:
         model = Doctor
@@ -30,6 +35,14 @@ class DoctorSerializer(serializers.ModelSerializer):
         read_only_fields = ('created_at', 'updated_at')
 
 class PatientDoctorMappingSerializer(serializers.ModelSerializer):
+    def validate_patient(self, patient):
+        request = self.context.get('request')
+        if request and patient.user_id != request.user.id:
+            raise serializers.ValidationError(
+                'You do not have permission to assign this patient.'
+            )
+        return patient
+
     class Meta:
         model = PatientDoctorMapping
         fields = '__all__'
