@@ -80,7 +80,7 @@
    pip install -r requirements.txt
    ```
 
-5. Create a .env file in the project root:
+5. Create a `.env` file in the project root (SQLite works out of the box):
    ```env
    DEBUG=True
    SECRET_KEY=your-secret-key
@@ -93,7 +93,6 @@
 
 6. Apply database migrations:
    ```bash
-   python manage.py makemigrations
    python manage.py migrate
    ```
 

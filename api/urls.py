@@ -5,13 +5,12 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 from .views import (
-    UserViewSet, PatientViewSet,
+    PatientViewSet,
     DoctorViewSet, PatientDoctorMappingViewSet,
     RegisterView
 )
 
 router = DefaultRouter()
-router.register(r'users', UserViewSet)
 router.register(r'patients', PatientViewSet, basename='patient')
 router.register(r'doctors', DoctorViewSet)
 router.register(r'mappings', PatientDoctorMappingViewSet, basename='mapping')
